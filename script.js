@@ -13,7 +13,6 @@ nameInputs.forEach(input => {
     });
 });
 
-
 // 2. PASSWORD STRENGTH METER
 passwordInput.addEventListener("input", () => {
     const val = passwordInput.value;
@@ -33,11 +32,9 @@ passwordInput.addEventListener("input", () => {
     bar.style.backgroundColor = score > 0 ? colors[score - 1] : "#eee";
     text.textContent = score > 0 ? "Strength: " + labels[score - 1] : "";
     
-    // Also trigger match check when original password changes
     validatePasswordMatch();
 });
 
-// --- NEW: REAL-TIME PASSWORD MATCH CHECK ---
 confirmPasswordInput.addEventListener("input", validatePasswordMatch);
 
 function validatePasswordMatch() {
@@ -47,7 +44,7 @@ function validatePasswordMatch() {
     } else if (confirmPasswordInput.value !== passwordInput.value) {
         errorDisplay.textContent = "Passwords do not match";
     } else {
-        errorDisplay.textContent = ""; // Clear error if they match
+        errorDisplay.textContent = "";
     }
 }
 
@@ -57,21 +54,37 @@ form.addEventListener("submit", function(e) {
     let isValid = true;
 
     const firstName = document.getElementById("firstName");
+    const middleName = document.getElementById("middleName"); // Idinagdag natin ito
     const lastName = document.getElementById("lastName");
     const course = document.getElementById("course");
     const gender = document.getElementsByName("gender");
     const terms = document.getElementById("terms");
 
-    const nameRegex = /^[A-Za-z\s]+$/;
+    // BAWAL ANG NUMBERS REGEX
+    const nameRegex = /^[A-Za-z\sñÑ]+$/; 
     const passwordRegex = /^(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$/;
 
-    // Reset errors
     document.querySelectorAll(".error").forEach(err => err.textContent = "");
     successBox.style.display = "none";
 
-    // Validations
-    if (!nameRegex.test(firstName.value.trim())) { showError(firstName, "Letters only"); isValid = false; }
-    if (!nameRegex.test(lastName.value.trim())) { showError(lastName, "Letters only"); isValid = false; }
+    // VALIDATION FOR NAMES (BAWAL NUMBERS)
+    if (!nameRegex.test(firstName.value.trim())) { 
+        showError(firstName, "Letters only (No numbers allowed)"); 
+        isValid = false; 
+    }
+    
+    // Middle name validation (Kung may nilagay ang user, dapat letters lang din)
+    if (middleName.value.trim() !== "" && !nameRegex.test(middleName.value.trim())) {
+        showError(middleName, "Letters only (No numbers allowed)");
+        isValid = false;
+    }
+
+    if (!nameRegex.test(lastName.value.trim())) { 
+        showError(lastName, "Letters only (No numbers allowed)"); 
+        isValid = false; 
+    }
+
+    // OTHER VALIDATIONS
     if (course.value === "") { showError(course, "Select a course"); isValid = false; }
     
     if (!passwordRegex.test(passwordInput.value)) {
@@ -79,7 +92,6 @@ form.addEventListener("submit", function(e) {
         isValid = false;
     }
 
-    // Final check for Password Match
     if (confirmPasswordInput.value !== passwordInput.value) {
         showError(confirmPasswordInput, "Passwords do not match");
         isValid = false;
@@ -92,10 +104,8 @@ form.addEventListener("submit", function(e) {
 
     if (!terms.checked) { showError(terms, "Required"); isValid = false; }
 
-    // SUCCESS LOGIC WITH CONFIRMATION
     if (isValid) {
         const userConfirmed = confirm("Are you sure you are going to submit?");
-        
         if (userConfirmed) {
             successBox.style.display = "block";
             form.reset();
