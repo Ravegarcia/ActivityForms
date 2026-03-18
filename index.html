@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LSPU Student Registration</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="container">
+        <div id="successMessage" style="display: none; background: #d4edda; color: #155724; padding: 15px; border-radius: 8px; text-align: center; margin-bottom: 20px; border: 1px solid #c3e6cb;">
+            <strong>Registration Successful!</strong>
+            <p style="margin: 5px 0 0; font-size: 14px;">Welcome to CCS, future LSPU!</p>
+        </div>
+
+        <div class="header-section">
+            <div class="header-content">
+                <img src="lspulogo.webp" alt="LSPU Logo">
+                <div class="school-text">
+                    <p>Republic of the Philippines</p>
+                    <p><strong>Laguna State Polytechnic University</strong></p>
+                    <p>Province of Laguna</p>
+                    <p>College of Computer Studies</p>
+                </div>
+            </div>  
+        </div>
+
+        <h2>Student Registration Form</h2>
+
+        <form id="registrationForm">
+            <div class="form-group">
+                <label for="firstName">First Name</label>
+                <input type="text" id="firstName" class="name-input" placeholder="Enter First Name" required>
+                <small class="error"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="middleName">Middle Name</label>
+                <input type="text" id="middleName" class="name-input" placeholder="Optional">
+                <small class="error"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="lastName">Last Name</label>
+                <input type="text" id="lastName" class="name-input" placeholder="Enter Last Name" required>
+                <small class="error"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="course">Course</label>
+                <select id="course" required>
+                    <option value="">Select Course</option>
+                    <option value="BSCS">BS Computer Science</option>
+                    <option value="BSIT">BS Information Technology</option>
+                    <option value="BSIS">BS Information Systems</option>
+                </select>
+                <small class="error"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Min 8 characters" required>
+                <div id="strengthMeter"><div id="strengthBar"></div></div>
+                <small id="strengthText"></small>
+                <small class="error"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword">Confirm Password</label>
+                <input type="password" id="confirmPassword" placeholder="Repeat Password" required>
+                <small class="error"></small>
+            </div>
+
+            <div class="form-group">
+                <label>Gender</label>
+                <div class="radio-group">
+                    <input type="radio" name="gender" value="Male" id="male"> 
+                    <label for="male" style="display:inline; font-weight: normal;"><b>Male</b></label>
+                    
+                    <input type="radio" name="gender" value="Female" id="female"> 
+                    <label for="female" style="display:inline; font-weight: normal;"><b>Female</b></label>
+                </div>
+                <small class="error"></small>
+            </div>
+
+            <div class="form-group">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <input type="checkbox" id="terms" required>
+                    <label for="terms" style="display:inline; font-weight: normal; font-size: 13px;">
+                       <b>I accept Terms & Conditions </b> 
+                    </label>
+                </div>
+                <small class="error"></small>
+            </div>
+            <button type="submit">Register</button>
+        </form>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
