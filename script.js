@@ -8,9 +8,11 @@ const successBox = document.getElementById("successMessage");
 nameInputs.forEach(input => {
     input.addEventListener("input", (e) => {
         let val = e.target.value;
+        val = val.replace(/[0-9]/g, ''); 
         e.target.value = val.toLowerCase().replace(/\b\w/g, char => char.toUpperCase());
     });
 });
+
 
 // 2. PASSWORD STRENGTH METER
 passwordInput.addEventListener("input", () => {
